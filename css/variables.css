@@ -1,0 +1,48 @@
+/* ============================================================
+   DESIGN TOKENS & CSS VARIABLES
+   Shared across all pages of the Spice Garden Restaurant App
+   ============================================================ */
+
+:root {
+  /* Brand Colours */
+  --gold: #D4A017;
+  --gold-bright: #e8b41c;
+  --deep-red: #8B1A1A;
+  --orange: #E85D04;
+  --green: #2D6A4F;
+  --green-light: #40916c;
+  --cream: #FFF8EE;
+  --dark: #1A0A00;
+
+  /* Dark-mode palette (admin / kitchen) */
+  --dark-bg: #0d1117;
+  --dark-card: #161b22;
+  --dark-border: #30363d;
+  --dark-surface: #21262d;
+  --dark-text: #e6edf3;
+  --dark-muted: #8b949e;
+  --dark-blue: #1f6feb;
+  --dark-blue-light: #58a6ff;
+  --dark-danger: #f85149;
+
+  /* Typography */
+  --font-body: 'Poppins', sans-serif;
+  --font-display: 'Playfair Display', serif;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 2rem;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.10);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.15);
+
+  /* Transitions */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}

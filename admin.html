@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice Garden – Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif"></div>
+
+<!-- MOBILE MENU BUTTON -->
+<button class="mobile-menu-btn" id="mob-btn" onclick="toggleMobileSidebar()">☰</button>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-icon">🔐</div>
+    <div class="login-title">Admin Login</div>
+    <div class="login-sub">Spice Garden Management</div>
+    <input type="text" class="login-input" id="login-user" placeholder="Username" />
+    <input type="password" class="login-input" id="login-pass" placeholder="Password" />
+    <button class="login-btn" onclick="doLogin()">Login →</button>
+    <div class="login-error" id="login-err">❌ Wrong username or password</div>
+    <div class="login-demo-hint">Demo: admin / spice123</div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">🔥 Spice Garden<span>Admin Panel</span></div>
+    <div class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')"><span class="nav-icon">📊</span> Dashboard</div>
+    <div class="nav-item" data-page="live-orders" onclick="showPage('live-orders')"><span class="nav-icon">🍳</span> Live Orders <span class="nav-badge" id="live-count">0</span></div>
+    <div class="nav-item" data-page="order-history" onclick="showPage('order-history')"><span class="nav-icon">📋</span> Order History</div>
+    <div class="nav-item" data-page="menu-mgmt" onclick="showPage('menu-mgmt')"><span class="nav-icon">🍽️</span> Menu Manage</div>
+    <div class="nav-item" data-page="reports" onclick="showPage('reports')"><span class="nav-icon">📈</span> Reports</div>
+    <div class="sidebar-footer">
+      <div>Logged in as <strong>Admin</strong></div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <h1 class="page-title" id="page-title">Dashboard</h1>
+      <div class="topbar-right">
+        <div class="admin-live-badge"><div class="admin-live-dot"></div> LIVE</div>
+        <button class="logout-btn" onclick="doLogout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- ===== DASHBOARD PAGE ===== -->
+    <div id="page-dashboard">
+      <div class="stats-grid" id="stats-grid"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;flex-wrap:wrap;" id="dash-bottom">
+        <div class="chart-card">
+          <div class="chart-title">📊 Today's Sales (Hourly)</div>
+          <div class="bar-chart" id="hourly-chart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">🏆 Top Selling Items</div>
+          <div class="top-items" id="top-items"></div>
+        </div>
+      </div>
+
+      <!-- RECENT ORDERS ON DASHBOARD -->
+      <div class="chart-card" style="margin-top:1.5rem;">
+        <div class="chart-title">🕐 Recent Orders</div>
+        <div class="table-wrap" style="margin-top:.75rem;">
+          <table class="data-table" id="recent-orders-table">
+            <thead><tr>
+              <th>Order #</th><th>Table</th><th>Items</th><th>Total</th><th>Status</th><th>Time</th>
+            </tr></thead>
+            <tbody id="recent-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== LIVE ORDERS PAGE ===== -->
+    <div id="page-live-orders" style="display:none;">
+      <div class="stats-grid" style="margin-bottom:1.5rem;" id="live-stats"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;" id="live-orders-grid">
+        <div style="text-align:center;padding:4rem;color:var(--dark-muted);grid-column:1/-1;">
+          <div style="font-size:3rem;margin-bottom:.75rem;">🍽️</div>
+          <div>No live orders right now</div>
+          <div style="font-size:.8rem;margin-top:.3rem;">Place an order from the menu page</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ORDER HISTORY PAGE ===== -->
+    <div id="page-order-history" style="display:none;">
+      <div class="filters-bar">
+        <input class="search-input" id="hist-search" placeholder="🔍 Search Order # or Table..." oninput="renderHistoryTable()">
+        <select class="filter-select" id="hist-status" onchange="renderHistoryTable()">
+          <option value="">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="preparing">Preparing</option>
+          <option value="ready">Ready</option>
+          <option value="completed">Completed</option>
+        </select>
+        <select class="filter-select" id="hist-table" onchange="renderHistoryTable()">
+          <option value="">All Tables</option>
+        </select>
+        <button class="export-btn" onclick="exportCSV()">⬇️ Export CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr>
+            <th></th><th>Order #</th><th>Table</th><th>Items</th><th>Subtotal</th><th>Tax</th><th>Total</th><th>Status</th><th>Time</th><th>Action</th>
+          </tr></thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+      <div style="padding:1rem;color:var(--dark-muted);font-size:.8rem;" id="hist-summary"></div>
+    </div>
+
+    <!-- ===== MENU MANAGEMENT PAGE ===== -->
+    <div id="page-menu-mgmt" style="display:none;">
+      <div class="section-tabs">
+        <button class="sec-tab active" onclick="switchMenuCat(this,'starters')">🥗 Starters</button>
+        <button class="sec-tab" onclick="switchMenuCat(this,'biryani')">🍚 Biryani</button>
+        <button class="sec-tab" onclick="switchMenuCat(this,'karahi')">🍲 Karahi</button>
+        <button class="sec-tab" onclick="switchMenuCat(this,'naan')">🫓 Breads</button>
+        <button class="sec-tab" onclick="switchMenuCat(this,'drinks')">🥤 Drinks</button>
+        <button class="sec-tab" onclick="switchMenuCat(this,'desserts')">🍮 Desserts</button>
+      </div>
+
+      <!-- ADD ITEM FORM -->
+      <div class="add-item-card">
+        <div class="add-item-heading">➕ Add New Item</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Item Name</label>
+            <input class="form-input" id="new-name" placeholder="eg: Chicken Tikka">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Emoji</label>
+            <input class="form-input" id="new-emoji" placeholder="🍗" maxlength="4">
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Description</label>
+            <input class="form-input" id="new-desc" placeholder="Short description">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price (Rs.)</label>
+            <input class="form-input" type="number" id="new-price" placeholder="500">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Spice Level</label>
+            <select class="form-select" id="new-spice">
+              <option value="0">No Spice</option>
+              <option value="1">🌶️ Mild</option>
+              <option value="2">🌶️🌶️ Medium</option>
+              <option value="3">🌶️🌶️🌶️ Hot</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bestseller?</label>
+            <select class="form-select" id="new-best">
+              <option value="false">No</option>
+              <option value="true">Yes ⭐</option>
+            </select>
+          </div>
+        </div>
+        <button class="add-item-btn" onclick="addNewItem()">✅ Add Item</button>
+      </div>
+
+      <!-- MENU ITEMS GRID -->
+      <div class="menu-mgmt-grid" id="menu-mgmt-grid"></div>
+    </div>
+
+    <!-- ===== REPORTS PAGE ===== -->
+    <div id="page-reports" style="display:none;">
+      <div class="stats-grid" id="report-stats"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem;">
+        <div class="chart-card">
+          <div class="chart-title">📅 7-Day Sales</div>
+          <div class="bar-chart" id="weekly-chart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">🍽️ Category Wise Sales</div>
+          <div id="cat-chart" style="margin-top:.5rem;"></div>
+        </div>
+      </div>
+      <div class="chart-card" style="margin-top:1.5rem;">
+        <div class="chart-title">🏆 Top Selling Items (Top 10)</div>
+        <div id="top10-list" class="top-items"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-bg" id="edit-modal-bg">
+  <div class="edit-modal">
+    <div class="modal-title">✏️ Edit Item</div>
+    <input type="hidden" id="edit-id">
+    <input type="hidden" id="edit-cat">
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Name</label>
+        <input class="form-input" id="edit-name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Emoji</label>
+        <input class="form-input" id="edit-emoji" maxlength="4">
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Description</label>
+        <input class="form-input" id="edit-desc">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Price (Rs.)</label>
+        <input class="form-input" type="number" id="edit-price">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Spice Level</label>
+        <select class="form-select" id="edit-spice">
+          <option value="0">No Spice</option>
+          <option value="1">🌶️ Mild</option>
+          <option value="2">🌶️🌶️ Medium</option>
+          <option value="3">🌶️🌶️🌶️ Hot</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bestseller?</label>
+        <select class="form-select" id="edit-best">
+          <option value="false">No</option>
+          <option value="true">Yes ⭐</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="cancel-btn" onclick="closeEditModal()">Cancel</button>
+      <button class="save-btn" onclick="saveEdit()">💾 Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

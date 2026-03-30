@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant QR Codes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Poppins', sans-serif; background: #f5f0eb; min-height: 100vh; padding: 2rem 1rem; }
+  h1 { font-family: 'Playfair Display', serif; text-align: center; color: #8B1A1A; font-size: 2rem; margin-bottom: 0.5rem; }
+  .subtitle { text-align: center; color: #888; margin-bottom: 2rem; font-size: 0.85rem; }
+  .info-box { background: #fff8ee; border: 2px solid #D4A017; border-radius: 12px; padding: 1rem 1.5rem; max-width: 600px; margin: 0 auto 2rem; font-size: 0.85rem; color: #555; line-height: 1.7; }
+  .info-box strong { color: #8B1A1A; }
+  .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+  .qr-card { background: white; border-radius: 16px; padding: 1.5rem; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+  .qr-card h3 { font-family: 'Playfair Display', serif; color: #8B1A1A; font-size: 1.1rem; margin-bottom: 1rem; }
+  .qr-box { display: flex; justify-content: center; margin-bottom: 1rem; }
+  .table-url { font-size: 0.65rem; color: #aaa; word-break: break-all; background: #f5f5f5; padding: 0.4rem; border-radius: 6px; }
+  .print-btn { margin: 2rem auto; display: block; background: #8B1A1A; color: white; border: none; padding: 0.75rem 2rem; border-radius: 12px; font-family: 'Poppins'; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .print-btn:hover { background: #E85D04; transform: translateY(-2px); }
+  @media print {
+    body { background: white; }
+    .print-btn, .info-box, h1, .subtitle { display: none; }
+    .qr-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<h1>🍽️ Spice Garden QR Codes</h1>
+<p class="subtitle">A unique QR Code for each table</p>
+
+<div class="info-box">
+  <strong>📌 How it works:</strong><br>
+  1. Print the QR codes below.<br>
+  2. Place each QR code on its respective table.<br>
+  3. When a customer scans it, the digital menu will open directly for that table.<br>
+  4. Track the placed orders in the <strong>Admin Panel</strong>.<br>
+  <br>
+  <strong>⚠️ Note:</strong> This is running locally. To make it live, use your exact server/domain URL.
+</div>
+
+<div class="qr-grid" id="qr-grid"></div>
+<button class="print-btn" onclick="window.print()">🖨️ Print All QR Codes</button>
+
+<script>
+const BASE_URL = window.location.href.replace('qr.html', 'menu.html');
+const TABLES = 8;
+
+const grid = document.getElementById('qr-grid');
+
+for (let i = 1; i <= TABLES; i++) {
+  const url = BASE_URL + '?table=' + i;
+  const card = document.createElement('div');
+  card.className = 'qr-card';
+  card.innerHTML = `
+    <h3>🪑 Table ${i}</h3>
+    <div class="qr-box" id="qr-${i}"></div>
+    <div class="table-url">${url}</div>
+  `;
+  grid.appendChild(card);
+
+  setTimeout(() => {
+    new QRCode(document.getElementById('qr-' + i), {
+      text: url,
+      width: 140,
+      height: 140,
+      colorDark: '#8B1A1A',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  }, i * 50);
+}
+</script>
+</body>
+</html>

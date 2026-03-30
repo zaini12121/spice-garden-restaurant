@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice Garden Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div class="flame-emoji">🔥</div>
+  <div class="splash-divider"></div>
+  <div class="splash-logo">Spice Garden</div>
+  <div class="splash-tagline">Authentic Flavors · Est. 2010</div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notification-popup" id="notification"></div>
+
+<!-- MAIN MENU -->
+<div id="main">
+  <div class="header">
+    <div class="header-content">
+      <div class="table-badge" id="table-indicator">🪑 Table 1</div>
+      <h1 class="restaurant-name">Spice<br><span>Garden</span></h1>
+      <p class="header-sub">Scan · Order · Enjoy</p>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-wrap">
+    <div class="tabs" id="tabs">
+      <button class="tab active" onclick="scrollToSection('starters')">🥗 Starters</button>
+      <button class="tab" onclick="scrollToSection('biryani')">🍚 Biryani</button>
+      <button class="tab" onclick="scrollToSection('karahi')">🍲 Karahi</button>
+      <button class="tab" onclick="scrollToSection('naan')">🫓 Breads</button>
+      <button class="tab" onclick="scrollToSection('drinks')">🥤 Drinks</button>
+      <button class="tab" onclick="scrollToSection('desserts')">🍮 Desserts</button>
+    </div>
+  </div>
+
+  <!-- MENU CONTENT -->
+  <div id="menu-content" style="padding-bottom: 120px;">
+
+    <!-- STARTERS -->
+    <div class="menu-section" id="starters">
+      <h2 class="section-title">🥗 Starters</h2>
+      <div class="food-grid" id="starters-grid"></div>
+    </div>
+
+    <!-- BIRYANI -->
+    <div class="menu-section" id="biryani">
+      <h2 class="section-title">🍚 Biryani</h2>
+      <div class="food-grid" id="biryani-grid"></div>
+    </div>
+
+    <!-- KARAHI -->
+    <div class="menu-section" id="karahi">
+      <h2 class="section-title">🍲 Karahi & Curries</h2>
+      <div class="food-grid" id="karahi-grid"></div>
+    </div>
+
+    <!-- NAAN -->
+    <div class="menu-section" id="naan">
+      <h2 class="section-title">🫓 Breads</h2>
+      <div class="food-grid" id="naan-grid"></div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-section" id="drinks">
+      <h2 class="section-title">🥤 Drinks</h2>
+      <div class="food-grid" id="drinks-grid"></div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-section" id="desserts">
+      <h2 class="section-title">🍮 Desserts</h2>
+      <div class="food-grid" id="desserts-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- CART BAR -->
+  <div class="cart-bar" id="cart-bar">
+    <button class="cart-btn" onclick="openCart()">
+      <span>🛒 View Order</span>
+      <span id="cart-total-price">Rs. 0</span>
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</div>
+
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cart-modal">
+  <div class="cart-modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title">🛒 Your Order</h2>
+    <div id="cart-items-list"></div>
+    <div class="order-total" id="order-summary"></div>
+    <select class="table-select" id="table-select">
+      <option value="">-- Select Table Number --</option>
+      <option value="Table 1">Table 1</option>
+      <option value="Table 2">Table 2</option>
+      <option value="Table 3">Table 3</option>
+      <option value="Table 4">Table 4</option>
+      <option value="Table 5">Table 5</option>
+      <option value="Table 6">Table 6</option>
+      <option value="Table 7">Table 7</option>
+      <option value="Table 8">Table 8</option>
+    </select>
+    <button class="place-order-btn" onclick="placeOrder()">✅ Place Order</button>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="success-overlay" id="success-overlay">
+  <div class="success-box">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">Order Placed!</div>
+    <div class="success-order-num" id="success-order-num">#001</div>
+    <div class="success-msg" id="success-msg">Your order has been sent to the kitchen. It is being prepared!</div>
+    <br>
+    <button class="success-close-btn" onclick="closeSuccess()">Got it 👍</button>
+  </div>
+</div>
+
+<!-- KITCHEN DASHBOARD -->
+<div id="kitchen-dashboard">
+  <div class="kitchen-header">
+    <div>
+      <div class="kitchen-title">🍳 Kitchen Dashboard</div>
+      <div class="kitchen-subtitle">Real-time Order Monitor</div>
+    </div>
+    <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+      <div class="live-badge"><div class="live-dot"></div> LIVE</div>
+      <button class="back-btn" onclick="toggleKitchen()">← Back to Menu</button>
+    </div>
+  </div>
+  <div class="orders-grid" id="orders-grid">
+    <div class="empty-kitchen">
+      <div class="empty-kitchen-icon">🍽️</div>
+      <h3>No Active Orders</h3>
+      <p style="color:#444;font-size:0.8rem;margin-top:0.5rem;">Orders will appear here</p>
+    </div>
+  </div>
+</div>
+
+<!-- KITCHEN TOGGLE -->
+<button class="kitchen-toggle" onclick="toggleKitchen()" id="kitchen-btn">
+  👨‍🍳 Kitchen View
+</button>
+
+<script src="js/data.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>
